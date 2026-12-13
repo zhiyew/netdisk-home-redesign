@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>网盘图标焕新 · Energy Icons</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:transparent;color:#0E1630;width:1440px;-webkit-font-smoothing:antialiased}
+.page{padding:0}
+h1{font-size:46px;letter-spacing:-.02em;line-height:1.15}
+h1 span{background:linear-gradient(120deg,#2F6BFF,#7A5CFF 55%,#FF6FA8);-webkit-background-clip:text;color:transparent}
+.sub{font-size:18px;color:#5B6785;margin-top:12px;max-width:980px;line-height:1.6}
+.lab{font-size:16px;letter-spacing:.16em;color:#2F6BFF;font-weight:700;margin:56px 0 18px}
+.panel{background:#fff;border-radius:32px;padding:40px}
+.dark{background:#04060E;color:#EAF0FF}
+svg{overflow:visible}
+.t1 .front{}
+.dark .t1 .front,.pd .t1 .front{filter:drop-shadow(0 0 10px var(--glow))}
+.ai{font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px;background:linear-gradient(120deg,rgba(47,107,255,.14),rgba(255,111,168,.16));color:#6A4BE8;margin-left:6px}
+.dark .ai{color:#C9B8FF}
+
+/* tier compare */
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tier h3{font-size:25px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.tier h3 em{font-style:normal;font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px;color:#fff}
+.tier .d{font-size:16px;color:#5B6785;line-height:1.6;margin-bottom:26px}
+.dark .tier .d{color:#8D99B8}
+.row{display:grid;grid-template-columns:repeat(5,1fr);row-gap:28px}
+.it{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:16.5px}
+.t1i svg{width:76px;height:76px}
+.t1i{font-weight:600}
+.t2i svg{width:52px;height:52px}
+.t2i{font-size:15.5px;color:#3A4560}
+.dark .t2i{color:#B5BFD8}
+.spec{display:flex;gap:18px;margin-top:26px;padding-top:20px;border-top:1px dashed #E3E8F2;font-size:14.5px;color:#5B6785;flex-wrap:wrap}
+.dark .spec{border-color:rgba(255,255,255,.08);color:#8D99B8}
+.spec b{color:#0E1630;font-weight:600;margin-right:4px}
+.dark .spec b{color:#EAF0FF}
+
+/* construction */
+.cons2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cons{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cons .st{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:15px;color:#5B6785;text-align:center}
+.cons svg{width:92px;height:92px}
+.cons .op{font-size:26px;color:#B4BCD0;font-weight:300}
+.ctitle{font-size:19px;font-weight:700;margin-bottom:24px}
+
+/* in context */
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.phone{border-radius:34px;padding:26px 18px 18px;background:#fff}
+.phone.pd{background:#070B18;color:#EAF0FF}
+.phone .r1{display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:20px}
+.phone .r1 .it svg{width:50px;height:50px}
+.phone .r1 .it{font-size:15px;gap:8px;font-weight:600}
+.phone .div{height:1px;background:linear-gradient(90deg,transparent,#E6EAF3 15%,#E6EAF3 85%,transparent);margin:0 6px 18px}
+.phone.pd .div{background:linear-gradient(90deg,transparent,rgba(255,255,255,.08) 15%,rgba(255,255,255,.08) 85%,transparent)}
+.phone .r2{display:grid;grid-template-columns:repeat(5,1fr);row-gap:18px}
+.phone .r2 .it svg{width:34px;height:34px}
+.phone .r2 .it{font-size:13.5px;gap:7px;color:#5B6785;font-weight:400}
+.phone.pd .r2 .it{color:#8D99B8}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:16px}
+.dots i{width:14px;height:3px;border-radius:2px;background:#0E1630;opacity:.55}
+.dots i+i{width:6px;opacity:.15}
+.pd .dots i{background:#fff}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}.pal div{display:flex;flex-direction:column;gap:6px}.pal i{height:110px;border-radius:55px;margin-bottom:8px}.pal b{font-size:17px}.pal span{font-size:14px;color:#5B6785}
+.cap{font-size:15px;color:#5B6785;margin-top:12px;line-height:1.6}
+.prin{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pr{background:#fff;border-radius:24px;padding:12px 12px 24px}
+.pv{height:150px;border-radius:16px;background:#F4F6FB;display:flex;align-items:center;justify-content:center;gap:14px}
+.pv.pd{background:#0B1020}
+.pv svg{display:block}
+.pv .p1 svg{width:70px;height:70px}.pv .p2 svg{width:52px;height:52px}.pv .p3 svg{width:104px;height:104px}.pv .vd{width:1px;height:56px;background:#D5DBE8;margin:0 10px}
+.pr h4{font-size:19px;margin:18px 12px 6px}.pr p{font-size:15.5px;color:#5B6785;line-height:1.6;margin:0 12px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rule{background:#fff;border-radius:22px;padding:22px}
+.rule h4{font-size:19px;margin-bottom:6px}
+.rule p{font-size:15.5px;color:#5B6785;line-height:1.6}
+.rule b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(120deg,#2F6BFF,#7A5CFF);color:#fff;font-size:14px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="page">
+
+
+  <div class="lab" style="margin-top:0">01 · 设计原则</div>
+  <div class="prin">
+    <div class="pr"><div class="pv" id="pv1"></div><h4>层级分明</h4><p>通过面性与线性图标区分功能主次。</p></div>
+    <div class="pr"><div class="pv" id="pv2"></div><h4>一色一功能</h4><p>为核心工具赋予独立主色，强化辨识度。</p></div>
+    <div class="pr"><div class="pv" id="pv3"></div><h4>色彩交叠</h4><p>利用图形交叠产生高光，丰富视觉层次。</p></div>
+    <div class="pr"><div class="pv pd" id="pv4"></div><h4>智能光感</h4><p>通过局部光效突出具备 AI 能力的工具。</p></div>
+  </div>
+  <div class="lab">02 · 色彩体系</div>
+  <div class="panel"><div class="pal">
+   <div><i style="background:linear-gradient(180deg,#2F6BFF 45%,#36C8FF)"></i><b>云蓝 · 上传</b><span>蓝 → 青</span></div>
+   <div><i style="background:linear-gradient(180deg,#00B386 45%,#4FD8EE)"></i><b>青绿 · 备份</b><span>绿 → 青</span></div>
+   <div><i style="background:linear-gradient(180deg,#6A4BFF 45%,#C08BFF)"></i><b>灵紫 · 扫描</b><span>紫 → 淡紫</span></div>
+   <div><i style="background:linear-gradient(180deg,#FF3D6E 45%,#FF8FC4)"></i><b>玫红 · 听记</b><span>红 → 粉</span></div>
+   <div><i style="background:linear-gradient(180deg,#FF8A00 45%,#FFC93D)"></i><b>暖橙 · 笔记</b><span>橙 → 黄</span></div>
+  </div></div>
+  <div class="lab">03 · 图标层级</div>
+  <div class="tiers">
+    <div class="panel tier">
+      <h3>一级 · 核心工具 <em style="background:linear-gradient(120deg,#2F6BFF,#7A5CFF)">固定 · 5 个</em></h3>
+      <p class="d">高饱和面性图标，突出高频操作。</p>
+      <div class="row" id="t1a"></div>
+      <div class="spec"><span><b>尺寸</b>50px</span><span><b>形态</b>面性 · 双层交叠</span><span><b>色彩</b>满饱和单主色</span><span><b>文字</b>13.5 Medium</span></div>
+    </div>
+    <div class="panel tier">
+      <h3>二级 · 可自定义入口 <em style="background:#8A94AE">可滑动 · 不限数量</em></h3>
+      <p class="d">线性图标搭配辅助色块，降低视觉重量。</p>
+      <div class="row" id="t2a"></div>
+      <div class="spec"><span><b>尺寸</b>34px</span><span><b>形态</b>2.6px 线性 + 色块</span><span><b>色彩</b>仅色块与交叠段着色</span><span><b>文字</b>12 Regular</span></div>
+    </div>
+  </div>
+
+  <div class="lab">04 · 图标构成</div>
+  <div class="cons2">
+    <div class="panel"><div class="ctitle">一级 · 面性</div><div class="cons" id="c1"></div></div>
+    <div class="panel"><div class="ctitle">二级 · 线性</div><div class="cons" id="c2"></div></div>
+  </div>
+
+  <div class="lab">05 · 深浅模式适配</div>
+  <div class="ctx">
+    <div><div class="phone" id="pl"></div><p class="cap">浅色模式</p></div>
+    <div><div class="phone pd" id="pdk"></div><p class="cap">深色模式</p></div>
+  </div>
+</div>
+
+<script>
+const W='#fff';
+// ---------- tier 1: filled energy ----------
+const T1=[
+ {n:'上传',c1:'#2F6BFF',c2:'#36C8FF',c3:'#6FDCFF',tint:'#9FD8FF',gl:[31,24],
+  back:'<rect x="25" y="13" width="20" height="27" rx="7" transform="rotate(12 35 26)"/>',
+  front:'<rect x="5" y="8" width="29" height="31" rx="8.5"/>',
+  glyph:`<path d="M19.5 16.5v13M13 23h13" stroke="${W}" stroke-width="3.4" stroke-linecap="round" fill="none"/>`},
+ {n:'备份',c1:'#00B386',c2:'#4FD8EE',c3:'#8BF5C8',tint:'#9FEAD8',gl:[33,32],
+  back:'<path d="M38 26a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm0 5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z" fill-rule="evenodd"/>',
+  front:'<path d="M13 38h21a8.5 8.5 0 0 0 1.4-16.9A12 12 0 0 0 12.6 19 9.6 9.6 0 0 0 13 38z"/>',
+  glyph:`<path d="M23.5 32.5V22M18.6 26.4l4.9-4.9 4.9 4.9" stroke="${W}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`},
+ {n:'扫描',c1:'#6A4BFF',c2:'#C08BFF',c3:'#F2A0FF',tint:'#CFC3FF',gl:[28,29],ai:1,
+  back:'<rect x="22" y="22" width="22" height="22" rx="7.5"/>',
+  front:'<path d="M5 10a6 6 0 0 1 6-6h11.5L32 13.5V28a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z"/>',
+  glyph:`<path d="M11 13h6" stroke="${W}" stroke-width="3.2" stroke-linecap="round"/><path d="M27 30.5v-2a2.5 2.5 0 0 1 2.5-2.5h2M37 26h2a2.5 2.5 0 0 1 2.5 2.5v2M41.5 36v2a2.5 2.5 0 0 1-2.5 2.5h-2M31.5 40.5h-2A2.5 2.5 0 0 1 27 38v-2" stroke="#6A4BFF" stroke-width="2.8" stroke-linecap="round" fill="none"/>`},
+ {n:'听记',c1:'#FF3D6E',c2:'#FF8FC4',c3:'#FFB3D9',tint:'#FFC0D3',gl:[24,30],ai:1,
+  back:'<path d="M6 21h6.5a11.5 11.5 0 0 0 23 0H42a18 18 0 0 1-15 17.7V44h-6v-5.3A18 18 0 0 1 6 21z"/>',
+  front:'<rect x="13" y="3" width="22" height="31" rx="11"/>',
+  glyph:`<path d="M19.5 15v6M24 11.5v13M28.5 15v6" stroke="${W}" stroke-width="3" stroke-linecap="round"/>`},
+ {n:'笔记',c1:'#FF8A00',c2:'#FFC93D',c3:'#FFE45C',tint:'#FFD39A',gl:[30,30],ai:1,
+  back:'<rect x="27" y="4" width="10" height="38" rx="5" transform="rotate(35 32 23)"/>',
+  front:'<rect x="5" y="6" width="28" height="35" rx="8.5"/>',
+  glyph:`<path d="M12 15h9" stroke="${W}" stroke-width="3.2" stroke-linecap="round"/><path d="M15 25.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="${W}"/>`},
+];
+// ---------- tier 2: line + energy blob ----------
+const T2=[
+ {n:'相册',c1:'#00B386',c2:'#4FD8EE',blob:'<circle cx="33" cy="31" r="9"/>',
+  line:'<path d="M20.2 11.6a2.6 2.6 0 0 1 4.5 0L38 36.2a2.6 2.6 0 0 1-2.3 3.8H9.3A2.6 2.6 0 0 1 7 36.2z"/>'},
+ {n:'视频',c1:'#FF3D6E',c2:'#FF8FC4',blob:'<rect x="27" y="15" width="16" height="18" rx="6"/>',
+  line:'<rect x="5" y="11" width="28" height="26" rx="7"/>'},
+ {n:'小说',c1:'#FF8A00',c2:'#FFC93D',blob:'<path d="M17 6h11v15l-5.5-4-5.5 4z"/>',
+  line:'<rect x="9" y="6" width="28" height="36" rx="6"/>'},
+ {n:'文档',c1:'#2F6BFF',c2:'#36C8FF',blob:'<rect x="25" y="16" width="16" height="25" rx="5.5"/>',
+  line:'<rect x="8" y="6" width="26" height="34" rx="6"/><path d="M15 17h9M15 24h12"/>'},
+ {n:'音频',c1:'#6A4BFF',c2:'#C08BFF',blob:'<circle cx="34" cy="31" r="8.5"/>',
+  line:'<path d="M18 34V13l20-5v22"/><circle cx="13.5" cy="34" r="4.5"/><circle cx="33.5" cy="30" r="4.5"/>'},
+ {n:'求职',c1:'#2F6BFF',c2:'#36C8FF',blob:'<rect x="26" y="26" width="17" height="14" rx="4.5"/>',
+  line:'<circle cx="20" cy="14" r="6.5"/><path d="M7 40c0-7.5 5.8-12.5 13-12.5S33 32.5 33 40"/>'},
+ {n:'打印',c1:'#00B386',c2:'#4FD8EE',blob:'<rect x="26" y="19" width="15" height="11" rx="4"/>',
+  line:'<path d="M14 18V8h20v10"/><rect x="6" y="18" width="36" height="16" rx="5"/><path d="M14 29h20v11H14z"/>'},
+ {n:'同步',c1:'#00B386',c2:'#4FD8EE',blob:'<circle cx="24" cy="24" r="8.5"/>',
+  line:'<path d="M38 19A15 15 0 0 0 11 14.5M10 29a15 15 0 0 0 27 4.5M10.5 7.5v7h7M37.5 40.5v-7h-7"/>'},
+ {n:'学习',c1:'#6A4BFF',c2:'#C08BFF',blob:'<rect x="24" y="4" width="18" height="15" rx="5"/>',
+  line:'<rect x="7" y="8" width="30" height="32" rx="7"/><path d="M14.5 19h15M19 19v12M25.5 19v10a2 2 0 0 0 2 2"/>'},
+ {n:'剪辑',c1:'#FF3D6E',c2:'#FF8FC4',blob:'<circle cx="34" cy="34" r="8.5"/>',
+  line:'<circle cx="14" cy="34" r="5"/><circle cx="34" cy="34" r="5"/><path d="M17.5 30.5L36 8M30.5 30.5L12 8"/>'},
+];
+let uid=0;
+function icon1(o,s='all'){
+  const i=uid++;const [gx,gy]=o.gl;
+  const B=s==='all'||s==='back',F=s==='all'||s==='front',O=s==='all'||s==='ov';
+  const glowA=o.ai?0.8:0.45;
+  return `<svg class="t1" viewBox="0 0 48 48" style="--glow:${o.c2}99"><defs>
+   <linearGradient id="g${i}" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${o.c1}"/><stop offset=".55" stop-color="${o.c1}"/><stop offset="1" stop-color="${o.c2}"/></linearGradient>
+   <linearGradient id="t${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.tint}"/><stop offset="1" stop-color="${o.c2}" stop-opacity=".55"/></linearGradient>
+   <radialGradient id="r${i}" cx="${gx}" cy="${gy}" r="${o.ai?15:12}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="${glowA}"/><stop offset=".45" stop-color="${o.c3}" stop-opacity="${o.ai?.6:.35}"/><stop offset="1" stop-color="${o.c3}" stop-opacity="0"/></radialGradient>
+   <clipPath id="cb${i}">${o.back}</clipPath><clipPath id="cf${i}">${o.front}</clipPath></defs>
+  ${B?`<g fill="url(#t${i})" opacity="${s==='back'?1:.75}">${o.back}</g>`:''}
+  ${F?`<g class="front" fill="url(#g${i})">${o.front}</g>`:''}
+  ${O?`<g clip-path="url(#cb${i})"><g fill="${o.c3}">${o.front}</g><g clip-path="url(#cf${i})"><circle cx="${gx}" cy="${gy}" r="18" fill="url(#r${i})"/></g></g>`:''}
+  ${s==='all'?`<g clip-path="url(#cf${i})"><circle cx="${gx}" cy="${gy}" r="16" fill="url(#r${i})" opacity=".55"/></g>`:''}
+  ${s==='all'||s==='front'?o.glyph:''}</svg>`;
+}
+function icon2(o,dark,s='all'){
+  const i=uid++;const ink=dark?'#DDE4F5':'#1B2238';
+  const B=s==='all'||s==='back',L=s==='all'||s==='line',O=s==='all'||s==='ov';
+  const st=`fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`;
+  return `<svg viewBox="0 0 48 48"><defs>
+   <linearGradient id="b${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.c1}" stop-opacity="${dark?.55:.32}"/><stop offset="1" stop-color="${o.c2}" stop-opacity="${dark?.75:.5}"/></linearGradient>
+   <clipPath id="k${i}">${o.blob}</clipPath></defs>
+  ${B?`<g fill="url(#b${i})" ${dark?`style="filter:drop-shadow(0 0 6px ${o.c2}66)"`:''}>${o.blob}</g>`:''}
+  ${L?`<g stroke="${ink}" ${st}>${o.line}</g>`:''}
+  ${O?`<g clip-path="url(#k${i})" stroke="${o.c1}" ${st} stroke-width="2.8">${o.line}</g>`:''}</svg>`;
+}
+const it1=(o)=>`<div class="it t1i">${icon1(o)}<div>${o.n}${o.ai?'<span class="ai">AI</span>':''}</div></div>`;
+const it2=(o,d)=>`<div class="it t2i">${icon2(o,d)}<div>${o.n}</div></div>`;
+document.getElementById('t1a').innerHTML=T1.map(it1).join('');
+document.getElementById('t2a').innerHTML=T2.map(o=>it2(o,0)).join('');
+const L1=T1[3],L2=T2[3];
+document.getElementById('c1').innerHTML=`<div class="st">${icon1(L1,'back')}辅助形<br>浅调半透明</div><span class="op">+</span><div class="st">${icon1(L1,'front')}主体<br>偏色渐变</div><span class="op">+</span><div class="st">${icon1(L1,'ov')}交叠<br>第三色</div><span class="op">=</span><div class="st">${icon1(L1)}<b style="color:#0E1630">听记</b></div>`;
+document.getElementById('c2').innerHTML=`<div class="st">${icon2(L2,0,'back')}色块<br>同色系半透明</div><span class="op">+</span><div class="st">${icon2(L2,0,'line')}线条<br>深色 2.6px</div><span class="op">+</span><div class="st">${icon2(L2,0,'ov')}交叠段<br>变为主色</div><span class="op">=</span><div class="st">${icon2(L2,0)}<b style="color:#0E1630">文档</b></div>`;
+document.getElementById('pv1').innerHTML=`<span class="p1">${icon1(T1[0])}</span><i class="vd"></i><span class="p2">${icon2(T2[0],0)}</span>`;
+document.getElementById('pv2').innerHTML=T1.map(o=>`<span style="width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,${o.c1},${o.c2});display:block"></span>`).join('');
+document.getElementById('pv3').innerHTML=`<span class="p3">${icon1(L1)}</span>`;
+document.getElementById('pv4').innerHTML=`<span class="p3">${icon1(T1[2])}</span>`;
+function phone(d){
+  return `<div class="r1">${T1.map(o=>`<div class="it">${icon1(o)}<div>${o.n}</div></div>`).join('')}</div><div class="div"></div>
+  <div class="r2">${T2.map(o=>`<div class="it">${icon2(o,d)}<div>${o.n}</div></div>`).join('')}</div><div class="dots"><i></i><i></i></div>`;
+}
+document.getElementById('pl').innerHTML=phone(0);
+document.getElementById('pdk').innerHTML=phone(1);
+</script>
+</body>
+</html>
