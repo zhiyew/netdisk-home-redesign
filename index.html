@@ -405,6 +405,9 @@ svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;str
 .km-vs{width:64px;height:64px;filter:drop-shadow(0 8px 16px rgba(122,92,255,.3))}
 @media (min-width:900px){h2{white-space:nowrap}}
 .mode-sw{margin:40px auto 0}
+.mode-sw.hint{animation:swHint .9s ease-out}
+@keyframes swHint{0%{box-shadow:0 0 0 0 rgba(122,92,255,.45)}100%{box-shadow:0 0 0 14px rgba(122,92,255,0)}}
+
 .mode-sw.theme-sw.dk .knob{background:linear-gradient(120deg,#2F6BFF,#7A5CFF)}
 .vs2{margin-top:24px}
 .shot .screen{background:#fff}.shot .screen img{width:100%;height:100%;display:block;object-fit:cover}
@@ -1165,6 +1168,12 @@ msw.addEventListener('click',e=>{
   vs2.classList.toggle('st',st);msw.classList.toggle('dk',!st);
   msw.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
 });
+// auto demo once: 结构 → 界面 → 结构, stops on any real click
+(()=>{let user=false,done=false;const [bS,bU]=msw.querySelectorAll('button');
+msw.addEventListener('click',e=>{if(e.isTrusted)user=true});
+const step=(b)=>{if(user)return;msw.classList.remove('hint');void msw.offsetWidth;msw.classList.add('hint');b.click()};
+new IntersectionObserver(([e],o)=>{if(!e.isIntersecting||done)return;done=true;o.disconnect();
+  setTimeout(()=>step(bU),1200);setTimeout(()=>step(bS),3800);},{threshold:.45}).observe(vs2);})();
 const initStruct=()=>{if(vs2.classList.contains('st'))vs2.querySelectorAll('.phone').forEach(buildStruct)};
 requestAnimationFrame(()=>requestAnimationFrame(initStruct));addEventListener('load',initStruct);document.fonts&&document.fonts.ready.then(initStruct);
 addEventListener('resize',()=>{if(vs2.classList.contains('st'))vs2.querySelectorAll('.phone').forEach(buildStruct)});
